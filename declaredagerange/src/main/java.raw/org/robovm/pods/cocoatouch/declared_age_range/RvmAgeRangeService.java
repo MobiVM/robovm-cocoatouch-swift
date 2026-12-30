@@ -58,6 +58,21 @@ import org.robovm.apple.coreanimation.*;
     /*<methods>*/
     @Method(selector = "requestAgeRangeWithAgeGates:::in:completionHandler:")
     protected native void requestAgeRange(@MachineSizedSInt long threshold1, NSNumber threshold2, NSNumber threshold3, UIViewController viewController, @Block VoidBlock2<RvmAgeRangeService_Response, NSError> completionHandler);
+    /**
+     * @since Available in iOS 26.2 and later.
+     */
+    @Method(selector = "isEligibleForAgeFeaturesWithCompletionHandler:")
+    public native void isEligibleForAgeFeatures(@Block VoidBlock2<Boolean, NSError> completionHandler);
+    /**
+     * @since Available in iOS 26.4 and later.
+     */
+    @Method(selector = "getRequiredRegulatoryFeaturesWithCompletionHandler:")
+    protected native void getRequiredRegulatoryFeatures0(@Block VoidBlock2<NSSet<NSNumber>, NSError> completionHandler);
+    /**
+     * @since Available in iOS 26.4 and later.
+     */
+    @Method(selector = "showSignificantUpdateAcknowledgmentIn:updateDescription:completionHandler:")
+    public native void showSignificantUpdateAcknowledgment(UIWindowScene windowScene, String updateDescription, @Block VoidBlock1<NSError> completionHandler);
     @Method(selector = "shared")
     public static native RvmAgeRangeService shared();
     @Method(selector = "ErrorDomain")

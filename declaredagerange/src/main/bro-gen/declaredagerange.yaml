@@ -12,6 +12,7 @@ private_typedefs:
 enums:
     RvmAgeRangeService_Error: { nserror: true }
     RvmAgeRangeService_AgeRangeDeclaration: { }
+    RvmAgeRangeService_RegulatoryFeature: { } #since 26.4
 
 classes:
     RvmAgeRangeService: #since 26.0
@@ -19,6 +20,16 @@ classes:
             '-requestAgeRangeWithAgeGates:::in:completionHandler:':
                 visibility: protected
                 name: requestAgeRange
+            '-isEligibleForAgeFeaturesWithCompletionHandler:': #since 26.2
+                name: isEligibleForAgeFeatures
+            '-getRequiredRegulatoryFeaturesWithCompletionHandler:': #since 26.4
+                visibility: protected
+                name: getRequiredRegulatoryFeatures0
+                parameters:
+                    completionHandler:
+                        type: '@Block VoidBlock2<NSSet<NSNumber>, NSError>'
+            '-showSignificantUpdateAcknowledgmentIn:updateDescription:completionHandler:': #since 26.4
+                name: showSignificantUpdateAcknowledgment
     RvmAgeRangeService_AgeRange:
         properties:
           'lowerBound':

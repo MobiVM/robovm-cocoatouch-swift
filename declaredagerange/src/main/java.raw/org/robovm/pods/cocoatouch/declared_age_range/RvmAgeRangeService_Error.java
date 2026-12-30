@@ -41,7 +41,10 @@ public enum /*<name>*/RvmAgeRangeService_Error/*</name>*/ implements NSErrorCode
     /*<values>*/
     Unknown(-1L),
     NotAvailable(0L),
-    InvalidRequest(1L);
+    InvalidRequest(1L),
+    InvalidAccount(2L),
+    DeclinedOnboarding(3L),
+    Network(4L);
     /*</values>*/
 
     /*<bind>*/

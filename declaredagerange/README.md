@@ -5,7 +5,7 @@
 [**bro-gen tutorial**](https://dkimitsa.github.io/2017/10/19/bro-gen-tutorial/) -
 [**dkimitsa's dev blog**](https://dkimitsa.github.io/)
 
-This repository provides CocoaTouch bindings for StoreKit API v18.2, which is accessible only via Swift code (commonly referred to as StoreKit2).  
+This repository provides CocoaTouch bindings for Declared Age Range API v27.3, which is accessible only via Swift code.  
 References:  
 - https://developer.apple.com/documentation/declaredagerange/
 - https://developer.apple.com/forums/tags/declared-age-range  
@@ -31,7 +31,7 @@ The bindings are available as the following artifact:
 
 ```groovy
 dependencies {
-    implementation "com.mobidevelop.robovm:robopods-swift-declaredagerange:26.1.0.0"
+    implementation "com.mobidevelop.robovm:robopods-swift-declaredagerange:27.3.0.0"
 }
 ```
 

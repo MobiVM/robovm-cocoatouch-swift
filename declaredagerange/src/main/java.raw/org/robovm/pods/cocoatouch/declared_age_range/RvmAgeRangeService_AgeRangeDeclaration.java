@@ -41,7 +41,8 @@ public enum /*<name>*/RvmAgeRangeService_AgeRangeDeclaration/*</name>*/ implemen
     /*<values>*/
     Unknown(-1L),
     SelfDeclared(0L),
-    GuardianDeclared(1L);
+    GuardianDeclared(1L),
+    Confirmed(2L);
     /*</values>*/
 
     /*<bind>*/
