@@ -15,6 +15,7 @@
  */
 package org.robovm.pods.cocoatouch.declared_age_range;
 
+import java.util.*;
 import org.robovm.objc.*;
 import org.robovm.objc.annotation.*;
 import org.robovm.objc.block.*;
@@ -37,6 +38,11 @@ public class AgeRangeService extends NSObject {
     protected AgeRangeService(Handle h, long handle) { super(h, handle); }
     protected AgeRangeService(SkipInit skipInit) { super(skipInit); }
 
+    @Method(selector = "shared")
+    public static native AgeRangeService shared();
+    @Method(selector = "ErrorDomain")
+    public static native String ErrorDomain();
+
     @Method(selector = "requestAgeRangeWithAgeGates:::in:completionHandler:")
     protected native void requestAgeRange(@MachineSizedSInt long threshold1, NSNumber threshold2, NSNumber threshold3, UIViewController viewController, @Block VoidBlock2<Response, NSError> completionHandler);
     public void requestAgeRange(int threshold1, Integer threshold2, Integer threshold3, UIViewController viewController, @Block VoidBlock2<Response, NSError> completionHandler) {
@@ -47,16 +53,60 @@ public class AgeRangeService extends NSObject {
                 viewController, completionHandler
         );
     }
-    @Method(selector = "shared")
-    public static native AgeRangeService shared();
-    @Method(selector = "ErrorDomain")
-    public static native String ErrorDomain();
-    
+
+    /**
+     * @since Available in iOS 26.2 and later.
+     */
+    @Method(selector = "isEligibleForAgeFeaturesWithCompletionHandler:")
+    public native void isEligibleForAgeFeatures(@Block VoidBlock2<Boolean, NSError> completionHandler);
+
+    /**
+     * @since Available in iOS 26.4 and later.
+     */
+    @Method(selector = "getRequiredRegulatoryFeaturesWithCompletionHandler:")
+    protected native void getRequiredRegulatoryFeatures0(@Block VoidBlock2<NSSet<NSNumber>, NSError> completionHandler);
+    /**
+     * @since Available in iOS 26.4 and later.
+     */
+    public void getRequiredRegulatoryFeatures(@Block VoidBlock2<Set<RegulatoryFeature>, NSError> completionHandler) {
+        getRequiredRegulatoryFeatures0((features, error) -> {
+            if (completionHandler != null) {
+                if (features == null) {
+                    completionHandler.invoke(null, error);
+                } else {
+                    Set<RegulatoryFeature> response = new HashSet<RegulatoryFeature>();
+                    for (NSNumber f : features) {
+                        response.add(RegulatoryFeature.valueOf(f.intValue()));
+                    }
+                    completionHandler.invoke(response, error);
+                }
+            }
+        });
+    }
+
+    /**
+     * @since Available in iOS 26.4 and later.
+     */
+    @Method(selector = "showSignificantUpdateAcknowledgmentIn:updateDescription:completionHandler:")
+    public native void showSignificantUpdateAcknowledgment(UIWindowScene windowScene, String updateDescription, @Block VoidBlock1<NSError> completionHandler);
+
     @org.robovm.rt.bro.annotation.Marshaler(ValuedEnum.AsMachineSizedSIntMarshaler.class)
     public enum Error implements NSErrorCode {
         Unknown(-1L),
         NotAvailable(0L),
-        InvalidRequest(1L);
+        InvalidRequest(1L),
+        /**
+         * @since Available in iOS 27.0 and later.
+         */
+        InvalidAccount(2L),
+        /**
+         * @since Available in iOS 27.0 and later.
+         */
+        DeclinedOnboarding(3L),
+        /**
+         * @since Available in iOS 27.0 and later.
+         */
+        Network(4L);
 
         private final long n;
 
@@ -154,7 +204,11 @@ public class AgeRangeService extends NSObject {
     public enum AgeRangeDeclaration implements ValuedEnum {
         Unknown(-1L),
         SelfDeclared(0L),
-        GuardianDeclared(1L);
+        GuardianDeclared(1L),
+        /**
+         * @since Available in iOS 26.5 and later.
+         */
+        Confirmed(2L);
 
         private final long n;
 
@@ -170,6 +224,32 @@ public class AgeRangeService extends NSObject {
                     + AgeRangeDeclaration.class.getName());
         }
     }
+
+    /**
+     * @since Available in iOS 26.4 and later.
+     */
+    @org.robovm.rt.bro.annotation.Marshaler(ValuedEnum.AsMachineSizedSIntMarshaler.class)
+    public enum RegulatoryFeature implements ValuedEnum {
+        Unknown(-1L),
+        SignificantAppChangeRequiresAdultNotification(0L),
+        SignificantAppChangeRequiresParentalConsent(1L),
+        DeclaredAgeRangeRequired(2L);
+
+        private final long n;
+
+        private RegulatoryFeature(long n) { this.n = n; }
+        public long value() { return n; }
+        public static RegulatoryFeature valueOf(long n) {
+            for (RegulatoryFeature v : values()) {
+                if (v.n == n) {
+                    return v;
+                }
+            }
+            throw new IllegalArgumentException("No constant with value " + n + " found in "
+                    + RegulatoryFeature.class.getName());
+        }
+    }
+
     @Library(Library.INTERNAL) @NativeClass("RvmAgeRangeService_Response")
     public static class Response extends NSObject {
         static { ObjCRuntime.bind(Response.class); }

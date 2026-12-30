@@ -7,9 +7,9 @@
     </parent>
 
     <artifactId>robopods-swift-declaredagerange</artifactId>
-    <name>CocoaTouch Declared Age Range Swift bindings (iOS 26.1) </name>
+    <name>CocoaTouch Declared Age Range Swift bindings (iOS 27.3) </name>
     <packaging>jar</packaging>
-    <version>26.1.0.0</version>
+    <version>27.3.0.0</version>
 
     <licenses>
         <license>

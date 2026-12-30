@@ -16,10 +16,16 @@ extension AgeRangeService.ParentalControls {
 @available(iOS 26.0, macOS 26.0, *)
 extension AgeRangeService.AgeRangeDeclaration {
     func toRvm() -> RvmAgeRangeService.AgeRangeDeclaration {
-        return switch self {
-        case .selfDeclared: RvmAgeRangeService.AgeRangeDeclaration.selfDeclared
-        case .guardianDeclared: RvmAgeRangeService.AgeRangeDeclaration.guardianDeclared
-        @unknown default: RvmAgeRangeService.AgeRangeDeclaration.unknown
+        switch self {
+        case .selfDeclared: return RvmAgeRangeService.AgeRangeDeclaration.selfDeclared
+        case .guardianDeclared: return RvmAgeRangeService.AgeRangeDeclaration.guardianDeclared
+        default:
+            if #available(iOS 26.5, *) {
+                if case .confirmed = self {
+                    return RvmAgeRangeService.AgeRangeDeclaration.confirmed
+                }
+            }
+            return RvmAgeRangeService.AgeRangeDeclaration.unknown
         }
     }
 }
@@ -42,15 +48,47 @@ extension AgeRangeService.Response {
 
 @available(iOS 26.0, macOS 26.0, *)
 extension AgeRangeService.Error {
-    func toRvm() -> NSError {
-        let rvmCode = switch self {
-        case .notAvailable: RvmAgeRangeService.ErrorCode.notAvailable.rawValue
-        case .invalidRequest: RvmAgeRangeService.ErrorCode.invalidRequest.rawValue
-        @unknown default: RvmAgeRangeService.ErrorCode.unknown.rawValue
+    func toRvmCode() -> Int {
+        switch self {
+        case .notAvailable: return RvmAgeRangeService.ErrorCode.notAvailable.rawValue
+        case .invalidRequest: return RvmAgeRangeService.ErrorCode.invalidRequest.rawValue
+        default:
+            if #available(iOS 27.0, *) {
+                if case .invalidAccount = self {
+                    return RvmAgeRangeService.ErrorCode.invalidAccount.rawValue
+                }
+                if case .declinedOnboarding = self {
+                    return RvmAgeRangeService.ErrorCode.declinedOnboarding.rawValue
+                }
+                if case .network = self {
+                    return RvmAgeRangeService.ErrorCode.network.rawValue
+                }
+            }
+            return RvmAgeRangeService.ErrorCode.unknown.rawValue
         }
-        return NSError(domain: RvmAgeRangeService.ErrorDomain, code: rvmCode, userInfo: (self as NSError).userInfo)
+    }
+    
+    func toRvm() -> NSError {
+        return NSError(domain: RvmAgeRangeService.ErrorDomain, code: toRvmCode(), userInfo: (self as NSError).userInfo)
     }
 }
+
+@available(iOS 26.4, macOS 26.4, *)
+extension AgeRangeService.RegulatoryFeature {
+    func toRvmCode() -> Int {
+        return switch self {
+        case .significantAppChangeRequiresAdultNotification: RvmAgeRangeService.RegulatoryFeature.significantAppChangeRequiresAdultNotification.rawValue
+        case .significantAppChangeRequiresParentalConsent: RvmAgeRangeService.RegulatoryFeature.significantAppChangeRequiresParentalConsent.rawValue
+        case .declaredAgeRangeRequired: RvmAgeRangeService.RegulatoryFeature.declaredAgeRangeRequired.rawValue
+        @unknown default: RvmAgeRangeService.RegulatoryFeature.unknown.rawValue
+        }
+    }
+    
+    func toRvm() -> RvmAgeRangeService.RegulatoryFeature {
+        return RvmAgeRangeService.RegulatoryFeature(rawValue: toRvmCode()) ?? RvmAgeRangeService.RegulatoryFeature.unknown
+    }
+}
+
 
 //
 // Generic Error to possible NSError
